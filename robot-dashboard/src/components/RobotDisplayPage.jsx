@@ -126,8 +126,8 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
       
       {/* View Switcher Top Ribbon: Onboard Display vs Passenger Smartphone Companion */}
-      <div className="ops-card" style={{ background: 'linear-gradient(135deg, rgba(14, 26, 48, 0.9) 0%, rgba(10, 19, 36, 0.9) 100%)' }}>
-        <div className="ops-card-header" style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
+      <div className="ops-card">
+        <div className="ops-card-header">
           <div className="ops-card-title">
             <span className="status-indicator pulse-cyan" />
             PASSENGER INTERFACE EXPERIENCE SELECTOR
@@ -151,7 +151,7 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
         <div className="ops-card-body" style={{ padding: '12px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
             {viewMode === 'onboard'
-              ? 'Showing real-time Raspberry Pi 7" Capacitive Display mounted on the chassis.'
+              ? 'Showing real-time LilyGO T-Display-S3 1.9" IPS TFT Display mounted on the chassis.'
               : 'Showing mobile web view accessible to passenger via QR code on IRCTC ticket / SMS.'}
           </div>
 
@@ -180,34 +180,33 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
           
           {/* Bezel frame imitating physical industrial 7" display */}
           <div style={{
-            background: '#090d16',
-            border: '14px solid #141c2e',
+            background: '#FFFFFF',
+            border: '12px solid #E2E8F0',
             borderRadius: '24px',
-            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(56, 189, 248, 0.15)',
+            boxShadow: '0 20px 40px rgba(15, 23, 42, 0.08)',
             overflow: 'hidden',
             position: 'relative',
           }}>
             
             {/* Screen Top Bar */}
             <div style={{
-              background: 'linear-gradient(90deg, #85181a 0%, #0e2038 50%, #081220 100%)',
-              color: '#ffffff',
+              background: 'linear-gradient(90deg, #EC3B77 0%, #7C4DFF 100%)',
+              color: '#FFFFFF',
               padding: '14px 24px',
-              borderBottom: '3px solid #eab308',
+              borderBottom: '2px solid rgba(255,255,255,0.2)',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                 <div style={{
-                  background: '#85181a',
-                  border: '2px solid #eab308',
+                  background: 'rgba(255,255,255,0.2)',
+                  border: '2px solid #FFFFFF',
                   borderRadius: '6px',
                   padding: '4px 8px',
                   fontWeight: 900,
                   fontSize: '0.9rem',
                   letterSpacing: '0.05em',
-                  boxShadow: '0 0 10px rgba(234, 179, 8, 0.4)',
                 }}>
                   IR
                 </div>
@@ -215,7 +214,7 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
                   <div style={{ fontWeight: 800, fontSize: '1.1rem', letterSpacing: '0.04em' }}>
                     {texts.brand} · {texts.title}
                   </div>
-                  <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontFamily: "'JetBrains Mono', monospace" }}>
+                  <div style={{ fontSize: '0.72rem', color: '#F8FAFC', fontFamily: "'JetBrains Mono', monospace" }}>
                     UNIT ID: NDLS-RB-01 · PLATFORM ASSIST DIVISION
                   </div>
                 </div>
@@ -230,22 +229,22 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
             </div>
 
             {/* Screen Main Content */}
-            <div style={{ padding: '24px', background: 'radial-gradient(circle at 50% 0%, #0e1e38 0%, #060b14 100%)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <div style={{ padding: '24px', background: '#F8FAFC', display: 'flex', flexDirection: 'column', gap: '20px' }}>
               
               {/* Dynamic Greeting & Destination Banner */}
               <div style={{
-                background: 'rgba(15, 23, 42, 0.85)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
+                background: '#FFFFFF',
+                border: '1px solid #E2E8F0',
                 borderRadius: '16px',
                 padding: '20px 24px',
-                boxShadow: '0 8px 30px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(56, 189, 248, 0.05)',
+                boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
                 position: 'relative',
               }}>
-                <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', lineHeight: 1.4 }}>
+                <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1E2532', lineHeight: 1.4 }}>
                   {texts.greeting}
                 </div>
                 
-                <div style={{ fontSize: '0.82rem', color: '#38bdf8', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div style={{ fontSize: '0.82rem', color: '#EC3B77', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span>🛡️</span>
                   <span>{texts.safetyTip}</span>
                 </div>
@@ -253,33 +252,32 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
                 {/* Live Route Step Progression */}
                 <div style={{ marginTop: '20px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', fontWeight: 700, marginBottom: '8px' }}>
-                    <span style={{ color: '#94a3b8' }}>
+                    <span style={{ color: '#64748B' }}>
                       TRAIN #{currentTrain} · KERALA EXPRESS
                     </span>
-                    <span style={{ color: '#4ade80', fontFamily: "'JetBrains Mono', monospace" }}>
+                    <span style={{ color: '#10B981', fontFamily: "'JetBrains Mono', monospace" }}>
                       {pathProgress}% COMPLETED
                     </span>
                   </div>
 
                   {/* High visual progress bar */}
-                  <div style={{ height: '14px', background: 'rgba(255, 255, 255, 0.08)', borderRadius: '999px', overflow: 'hidden', padding: '2px', border: '1px solid rgba(255, 255, 255, 0.12)' }}>
+                  <div style={{ height: '14px', background: '#E2E8F0', borderRadius: '999px', overflow: 'hidden', padding: '2px', border: '1px solid #CBD5E1' }}>
                     <div style={{
                       width: `${pathProgress}%`,
                       height: '100%',
-                      background: 'linear-gradient(90deg, #0284c7 0%, #22c55e 100%)',
+                      background: 'linear-gradient(90deg, #EC3B77 0%, #10B981 100%)',
                       borderRadius: '999px',
-                      boxShadow: '0 0 16px rgba(34, 197, 94, 0.6)',
                       transition: 'width 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
                     }} />
                   </div>
 
                   {/* Waypoint Chips */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '10px', fontSize: '0.72rem', color: '#64748b' }}>
-                    <span style={{ color: pathProgress >= 15 ? '#38bdf8' : 'inherit' }}>📍 South Gate</span>
-                    <span style={{ color: pathProgress >= 40 ? '#38bdf8' : 'inherit' }}>🏛️ Concourse</span>
-                    <span style={{ color: pathProgress >= 65 ? '#38bdf8' : 'inherit' }}>🌉 Ramp Overbridge</span>
-                    <span style={{ color: pathProgress >= 90 ? '#4ade80' : 'inherit' }}>🚉 Platform 5</span>
-                    <span style={{ color: pathProgress >= 100 ? '#4ade80' : 'inherit', fontWeight: 800 }}>🎯 Coach {currentCoach}</span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '10px', fontSize: '0.72rem', color: '#64748B' }}>
+                    <span style={{ color: pathProgress >= 15 ? '#EC3B77' : 'inherit', fontWeight: pathProgress >= 15 ? 700 : 400 }}>📍 South Gate</span>
+                    <span style={{ color: pathProgress >= 40 ? '#EC3B77' : 'inherit', fontWeight: pathProgress >= 40 ? 700 : 400 }}>🏛️ Concourse</span>
+                    <span style={{ color: pathProgress >= 65 ? '#EC3B77' : 'inherit', fontWeight: pathProgress >= 65 ? 700 : 400 }}>🌉 Ramp Overbridge</span>
+                    <span style={{ color: pathProgress >= 90 ? '#10B981' : 'inherit', fontWeight: pathProgress >= 90 ? 700 : 400 }}>🚉 Platform 5</span>
+                    <span style={{ color: pathProgress >= 100 ? '#10B981' : 'inherit', fontWeight: 800 }}>🎯 Coach {currentCoach}</span>
                   </div>
                 </div>
               </div>
@@ -289,60 +287,60 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
                 
                 {/* 1. Destination Coach */}
                 <div style={{
-                  background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%)',
-                  border: '2px solid rgba(234, 179, 8, 0.4)',
+                  background: '#FFFFFF',
+                  border: '1px solid #E2E8F0',
                   borderRadius: '16px',
                   padding: '20px',
                   textAlign: 'center',
-                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+                  boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
                 }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#eab308', letterSpacing: '0.06em' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#EC3B77', letterSpacing: '0.06em' }}>
                     {texts.coachLabel}
                   </div>
-                  <div style={{ fontSize: '3rem', fontWeight: 900, color: '#ffffff', marginTop: '4px', lineHeight: 1, fontFamily: "'JetBrains Mono', monospace", textShadow: '0 0 20px rgba(234, 179, 8, 0.4)' }}>
+                  <div style={{ fontSize: '3rem', fontWeight: 900, color: '#1E2532', marginTop: '4px', lineHeight: 1, fontFamily: "'JetBrains Mono', monospace" }}>
                     {currentCoach}
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '6px' }}>
+                  <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '6px' }}>
                     Platform 5 Track Side
                   </div>
                 </div>
 
                 {/* 2. Baggage Weight */}
                 <div style={{
-                  background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%)',
-                  border: '2px solid rgba(56, 189, 248, 0.4)',
+                  background: '#FFFFFF',
+                  border: '1px solid #E2E8F0',
                   borderRadius: '16px',
                   padding: '20px',
                   textAlign: 'center',
-                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+                  boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
                 }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#38bdf8', letterSpacing: '0.06em' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#7C4DFF', letterSpacing: '0.06em' }}>
                     {texts.weightLabel}
                   </div>
-                  <div style={{ fontSize: '3rem', fontWeight: 900, color: '#38bdf8', marginTop: '4px', lineHeight: 1, fontFamily: "'JetBrains Mono', monospace", textShadow: '0 0 20px rgba(56, 189, 248, 0.4)' }}>
-                    {luggageWeight} <span style={{ fontSize: '1.2rem', color: '#94a3b8' }}>kg</span>
+                  <div style={{ fontSize: '3rem', fontWeight: 900, color: '#7C4DFF', marginTop: '4px', lineHeight: 1, fontFamily: "'JetBrains Mono', monospace" }}>
+                    {luggageWeight} <span style={{ fontSize: '1.2rem', color: '#64748B' }}>kg</span>
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#4ade80', fontWeight: 700, marginTop: '6px' }}>
+                  <div style={{ fontSize: '0.8rem', color: '#10B981', fontWeight: 700, marginTop: '6px' }}>
                     ✓ Load Cell Balanced
                   </div>
                 </div>
 
                 {/* 3. Escort Speed Pace */}
                 <div style={{
-                  background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%)',
-                  border: '2px solid rgba(34, 197, 94, 0.4)',
+                  background: '#FFFFFF',
+                  border: '1px solid #E2E8F0',
                   borderRadius: '16px',
                   padding: '20px',
                   textAlign: 'center',
-                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+                  boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
                 }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#4ade80', letterSpacing: '0.06em' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#10B981', letterSpacing: '0.06em' }}>
                     {texts.speedLabel}
                   </div>
-                  <div style={{ fontSize: '3rem', fontWeight: 900, color: '#4ade80', marginTop: '4px', lineHeight: 1, fontFamily: "'JetBrains Mono', monospace", textShadow: '0 0 20px rgba(34, 197, 94, 0.4)' }}>
-                    {(telemetry.speedMps ?? 0.35).toFixed(2)} <span style={{ fontSize: '1.2rem', color: '#94a3b8' }}>m/s</span>
+                  <div style={{ fontSize: '3rem', fontWeight: 900, color: '#10B981', marginTop: '4px', lineHeight: 1, fontFamily: "'JetBrains Mono', monospace" }}>
+                    {(telemetry.speedMps ?? 0.35).toFixed(2)} <span style={{ fontSize: '1.2rem', color: '#64748B' }}>m/s</span>
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '6px' }}>
+                  <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '6px' }}>
                     Safe Walking Escort Pace
                   </div>
                 </div>
@@ -351,8 +349,8 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
 
               {/* Bottom Interactive Touch Bar: Audio Voice Broadcaster & Help */}
               <div style={{
-                background: 'rgba(15, 23, 42, 0.9)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: '#FFFFFF',
+                border: '1px solid #E2E8F0',
                 padding: '16px 20px',
                 borderRadius: '14px',
                 display: 'flex',
@@ -360,6 +358,7 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
                 alignItems: 'center',
                 flexWrap: 'wrap',
                 gap: '12px',
+                boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                   {isPlayingAudio ? (
@@ -372,16 +371,16 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
                       <div className="soundwave-bar" />
                     </div>
                   ) : (
-                    <div style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(56, 189, 248, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#38bdf8' }}>
+                    <div style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(236, 59, 119, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#EC3B77' }}>
                       🔊
                     </div>
                   )}
 
                   <div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#ffffff' }}>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#1E2532' }}>
                       ONBOARD 3W VOICE BROADCAST (TTS ASSISTANT)
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+                    <div style={{ fontSize: '0.72rem', color: '#64748B' }}>
                       {audioFeedback || 'Spoken multilingual announcements for platform travelers.'}
                     </div>
                   </div>
@@ -409,8 +408,8 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
             </div>
 
             {/* Screen Bezel Bottom Stamp */}
-            <div style={{ background: '#090d16', padding: '10px 24px', display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: '#64748b', borderTop: '1px solid rgba(255, 255, 255, 0.05)' }}>
-              <span>RASPBERRY PI 4 · 7" DSI CAPACITIVE PANEL · 800×480 WVGA</span>
+            <div style={{ background: '#F8FAFC', padding: '10px 24px', display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: '#64748B', borderTop: '1px solid #E2E8F0' }}>
+              <span>LILYGO T-DISPLAY-S3 · 1.9" IPS TFT · 170×320 ST7789</span>
               <span>IRCTC PASSENGER ASSIST PROJECT</span>
             </div>
 
@@ -431,14 +430,14 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
 
             {/* Mobile App Header */}
             <div style={{
-              background: 'linear-gradient(135deg, #85181a 0%, #0e2038 100%)',
+              background: 'linear-gradient(135deg, #EC3B77 0%, #7C4DFF 100%)',
               padding: '16px 20px',
-              color: '#ffffff',
-              borderBottom: '2px solid #eab308',
+              color: '#FFFFFF',
+              borderBottom: '2px solid rgba(255,255,255,0.2)',
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ background: '#eab308', color: '#000', fontWeight: 800, fontSize: '0.65rem', padding: '2px 6px', borderRadius: '4px' }}>
+                  <span style={{ background: '#FFFFFF', color: '#EC3B77', fontWeight: 800, fontSize: '0.65rem', padding: '2px 6px', borderRadius: '4px' }}>
                     IRCTC
                   </span>
                   <span style={{ fontWeight: 800, fontSize: '0.92rem' }}>RailBot Companion</span>
@@ -447,65 +446,66 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
                   <span className="status-indicator pulse-green" /> CONNECTED
                 </span>
               </div>
-              <div style={{ fontSize: '0.7rem', color: '#cbd5e1', marginTop: '4px' }}>
+              <div style={{ fontSize: '0.7rem', color: '#F8FAFC', marginTop: '4px' }}>
                 Live Digital Luggage Escort · PNR: 428-9102481
               </div>
             </div>
 
             {/* Mobile App Scrollable View */}
-            <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px', maxHeight: '560px', overflowY: 'auto' }}>
+            <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px', maxHeight: '560px', overflowY: 'auto', background: '#F8FAFC' }}>
               
               {/* Digital Boarding Pass Card */}
               <div style={{
-                background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
+                background: '#FFFFFF',
+                border: '1px solid #E2E8F0',
                 borderRadius: '16px',
                 padding: '16px',
-                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.4)',
+                boxShadow: '0 4px 16px rgba(15, 23, 42, 0.05)',
               }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px dashed rgba(255, 255, 255, 0.15)', paddingBottom: '10px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px dashed #E2E8F0', paddingBottom: '10px' }}>
                   <div>
-                    <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 700 }}>TRAIN</div>
-                    <div style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc' }}>#12626 Kerala Exp</div>
+                    <div style={{ fontSize: '0.68rem', color: '#64748B', fontWeight: 700 }}>TRAIN</div>
+                    <div style={{ fontSize: '1rem', fontWeight: 800, color: '#1E2532' }}>#12626 Kerala Exp</div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 700 }}>DESTINATION</div>
-                    <div style={{ fontSize: '1rem', fontWeight: 800, color: '#eab308' }}>Platform 5</div>
+                    <div style={{ fontSize: '0.68rem', color: '#64748B', fontWeight: 700 }}>DESTINATION</div>
+                    <div style={{ fontSize: '1rem', fontWeight: 800, color: '#EC3B77' }}>Platform 5</div>
                   </div>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginTop: '12px', textAlign: 'center' }}>
-                  <div style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '8px', borderRadius: '8px' }}>
-                    <div style={{ fontSize: '0.62rem', color: '#94a3b8' }}>COACH</div>
-                    <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#38bdf8' }}>{currentCoach}</div>
+                  <div style={{ background: '#F8FAFC', padding: '8px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
+                    <div style={{ fontSize: '0.62rem', color: '#64748B' }}>COACH</div>
+                    <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#EC3B77' }}>{currentCoach}</div>
                   </div>
-                  <div style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '8px', borderRadius: '8px' }}>
-                    <div style={{ fontSize: '0.62rem', color: '#94a3b8' }}>BERTH</div>
-                    <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#f8fafc' }}>32 (Lower)</div>
+                  <div style={{ background: '#F8FAFC', padding: '8px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
+                    <div style={{ fontSize: '0.62rem', color: '#64748B' }}>BERTH</div>
+                    <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#1E2532' }}>32 (Lower)</div>
                   </div>
-                  <div style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '8px', borderRadius: '8px' }}>
-                    <div style={{ fontSize: '0.62rem', color: '#94a3b8' }}>STATUS</div>
-                    <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#4ade80', marginTop: '4px' }}>CONFIRMED</div>
+                  <div style={{ background: '#F8FAFC', padding: '8px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
+                    <div style={{ fontSize: '0.62rem', color: '#64748B' }}>STATUS</div>
+                    <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#10B981', marginTop: '4px' }}>CONFIRMED</div>
                   </div>
                 </div>
               </div>
 
               {/* Robot Distance & Escort Status */}
               <div style={{
-                background: 'rgba(15, 23, 42, 0.7)',
-                border: '1px solid rgba(56, 189, 248, 0.25)',
+                background: '#FFFFFF',
+                border: '1px solid #E2E8F0',
                 borderRadius: '16px',
                 padding: '16px',
+                boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'rgba(56, 189, 248, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
+                  <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'rgba(236, 59, 119, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
                     🤖
                   </div>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#38bdf8' }}>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#EC3B77' }}>
                       ROBOT DISTANCE TO YOU
                     </div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc' }}>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1E2532' }}>
                       ~1.2 meters ahead
                     </div>
                   </div>
@@ -513,37 +513,38 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
                 </div>
 
                 <div style={{ marginTop: '12px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: '#94a3b8', marginBottom: '4px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: '#64748B', marginBottom: '4px' }}>
                     <span>Route Completion</span>
-                    <strong style={{ color: '#4ade80' }}>{pathProgress}%</strong>
+                    <strong style={{ color: '#10B981' }}>{pathProgress}%</strong>
                   </div>
-                  <div style={{ height: '8px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: '4px', overflow: 'hidden' }}>
-                    <div style={{ width: `${pathProgress}%`, height: '100%', background: '#22c55e', transition: 'width 0.4s ease' }} />
+                  <div style={{ height: '8px', background: '#E2E8F0', borderRadius: '4px', overflow: 'hidden' }}>
+                    <div style={{ width: `${pathProgress}%`, height: '100%', background: 'linear-gradient(90deg, #EC3B77, #10B981)', transition: 'width 0.4s ease' }} />
                   </div>
                 </div>
               </div>
 
               {/* Luggage Security Geofence Box */}
               <div style={{
-                background: 'rgba(15, 23, 42, 0.7)',
-                border: '1px solid rgba(34, 197, 94, 0.3)',
+                background: '#FFFFFF',
+                border: '1px solid #E2E8F0',
                 borderRadius: '16px',
                 padding: '14px',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
+                boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
               }}>
                 <div>
-                  <div style={{ fontSize: '0.72rem', color: '#4ade80', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ fontSize: '0.72rem', color: '#10B981', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <span>🔒</span> {texts.geofenceStatus}
                   </div>
-                  <div style={{ fontSize: '0.85rem', color: '#f8fafc', fontWeight: 800, marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.85rem', color: '#1E2532', fontWeight: 800, marginTop: '2px' }}>
                     Load Tray: {luggageWeight} kg (2 Bags)
                   </div>
                 </div>
                 <button
                   onClick={() => alert('Baggage geofence is armed. An alarm will trigger if weight deviates by >2kg.')}
-                  style={{ background: 'rgba(34, 197, 94, 0.15)', border: '1px solid #22c55e', color: '#4ade80', padding: '6px 12px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}
+                  style={{ background: 'rgba(16, 185, 129, 0.12)', border: '1px solid #10B981', color: '#047857', padding: '6px 12px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}
                 >
                   ARMED ✓
                 </button>
@@ -571,8 +572,8 @@ export default function RobotDisplayPage({ state, telemetry, passenger, currentN
             </div>
 
             {/* Phone Home Bar */}
-            <div style={{ height: '24px', background: '#0f172a', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-              <div style={{ width: '100px', height: '4px', background: '#475569', borderRadius: '2px' }} />
+            <div style={{ height: '24px', background: '#F8FAFC', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+              <div style={{ width: '100px', height: '4px', background: '#CBD5E1', borderRadius: '2px' }} />
             </div>
 
           </div>

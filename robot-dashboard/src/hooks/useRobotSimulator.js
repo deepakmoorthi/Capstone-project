@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { api } from '../services/api';
 
-// Station map nodes (waypoints) - mirrors the A* graph on Raspberry Pi
+// Station map nodes (waypoints) - mirrors the A* graph on ESP32-S3 (LilyGO T-Display-S3)
 const STATION_NODES = {
   ENTRANCE: { id: 'ENTRANCE', label: 'Station Entrance', x: 80, y: 380, zone: 'Concourse' },
   MAIN_HALL: { id: 'MAIN_HALL', label: 'Main Concourse Hall', x: 220, y: 320, zone: 'Concourse' },
@@ -102,15 +103,48 @@ export function useRobotSimulator() {
 
   const [passenger, setPassenger] = useState(null);
   const [pathProgress, setPathProgress] = useState(0);
+  const [backendStatus, setBackendStatus] = useState({ connected: false, dbMode: 'connecting' });
 
   const stateRef = useRef(state);
   stateRef.current = state;
   const isReturningRef = useRef(isReturning);
   isReturningRef.current = isReturning;
 
+  // Hydrate initial alerts, stats, and health from MERN Express + MongoDB backend
+  useEffect(() => {
+    let active = true;
+    async function syncBackend() {
+      try {
+        const [health, remoteAlerts, remoteStats] = await Promise.all([
+          api.getHealth(),
+          api.getAlerts(),
+          api.getStats(),
+        ]);
+        if (!active) return;
+        setBackendStatus({ connected: true, dbMode: health.dbMode });
+        if (Array.isArray(remoteAlerts) && remoteAlerts.length > 0) {
+          setAlerts(remoteAlerts);
+        }
+        if (remoteStats && typeof remoteStats.totalTrips === 'number') {
+          setRobotStats(remoteStats);
+        }
+      } catch {
+        if (active) setBackendStatus({ connected: false, dbMode: 'offline' });
+      }
+    }
+    syncBackend();
+    const healthTimer = setInterval(syncBackend, 15000);
+    return () => {
+      active = false;
+      clearInterval(healthTimer);
+    };
+  }, []);
+
   const pushAlert = useCallback((template) => {
     const id = alertIdRef.current++;
-    setAlerts(prev => [{ ...template, id, time: new Date() }, ...prev].slice(0, 30));
+    const entry = { ...template, id, time: new Date() };
+    setAlerts(prev => [entry, ...prev].slice(0, 30));
+    api.createAlert({ type: template.type, msg: template.msg, icon: template.icon, source: 'ESP32-S3' }).catch(() => {});
   }, []);
 
   const updateBeacons = useCallback((pos) => {
@@ -175,7 +209,11 @@ export function useRobotSimulator() {
             setState('ARRIVE');
             setPathProgress(100);
             pushAlert({ type: 'success', msg: 'Arrived at Coach S3, Platform 5!', icon: '🎯' });
-            setRobotStats(s => ({ ...s, totalTrips: s.totalTrips + 1, passengersServed: s.passengersServed + 1 }));
+            setRobotStats(s => {
+              const updated = { ...s, totalTrips: s.totalTrips + 1, passengersServed: s.passengersServed + 1 };
+              api.updateStats(updated).catch(() => {});
+              return updated;
+            });
             setTimeout(() => {
               setState('NAVIGATE');
               setIsReturning(true);
@@ -210,6 +248,12 @@ export function useRobotSimulator() {
     setPassenger({ trainNo, coachId, startTime: new Date() });
     setState('LOAD');
     pushAlert({ type: 'info', msg: `Passenger input: Train ${trainNo}, Coach ${coachId}`, icon: '🎫' });
+    api.createMission({
+      train: `#${trainNo}`,
+      coach: coachId,
+      destination: `Platform 5 · Coach ${coachId}`,
+      status: 'IN_PROGRESS',
+    }).catch(() => {});
     setTimeout(() => {
       setState('PLAN');
       setRouteIndex(0);
@@ -257,6 +301,7 @@ export function useRobotSimulator() {
     routeIndex,
     isReturning,
     robotStats,
+    backendStatus,
     currentNode,
     nextNode,
     stationNodes: STATION_NODES,

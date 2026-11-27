@@ -53,7 +53,7 @@ export default function PassengerMobileApp({ state, telemetry, passenger, pathPr
             
             {/* Brand */}
             <div style={{ marginBottom: 'var(--space-4)' }}>
-              <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'linear-gradient(135deg, #85181a, #0e2038)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto', boxShadow: '0 0 30px rgba(234,179,8,0.3)', border: '3px solid var(--ir-gold)' }}>
+              <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'linear-gradient(135deg, #EC3B77, #7C4DFF)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto', boxShadow: '0 8px 24px rgba(236,59,119,0.3)', border: '2.5px solid #FFFFFF' }}>
                 <span style={{ fontSize: '2.2rem' }}>🤖</span>
               </div>
             </div>
@@ -96,7 +96,7 @@ export default function PassengerMobileApp({ state, telemetry, passenger, pathPr
           <div style={{ display: 'flex', flexDirection: 'column', height: '540px' }}>
             
             {/* Header */}
-            <div style={{ background: 'linear-gradient(135deg, #85181a, #0e2038)', padding: 'var(--space-3) var(--space-4)', borderBottom: '2px solid var(--ir-gold)' }}>
+            <div style={{ background: 'linear-gradient(135deg, #EC3B77, #7C4DFF)', padding: 'var(--space-3) var(--space-4)', borderBottom: '2px solid rgba(255,255,255,0.2)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <button onClick={() => setScreen('welcome')} style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', fontSize: '1.2rem' }}>←</button>
                 <span style={{ fontWeight: 800, color: '#fff' }}>Select Destination</span>
@@ -120,7 +120,7 @@ export default function PassengerMobileApp({ state, telemetry, passenger, pathPr
                 return (
                   <div key={d.id} onClick={() => setSelectedDest(d)} style={{
                     padding: 'var(--space-3)', marginBottom: 'var(--space-2)',
-                    background: isSelected ? 'rgba(56,189,248,0.15)' : 'var(--surface-container-low)',
+                    background: isSelected ? 'rgba(212,148,74,0.12)' : 'var(--surface-container-low)',
                     border: `1px solid ${isSelected ? 'var(--signal-blue)' : 'var(--outline)'}`,
                     borderRadius: 'var(--radius-sm)', cursor: 'pointer', transition: 'all 0.2s ease',
                   }}>
@@ -134,7 +134,7 @@ export default function PassengerMobileApp({ state, telemetry, passenger, pathPr
                         </div>
                       </div>
                       <div style={{ textAlign: 'right' }}>
-                        <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#4ade80' }}>~{d.eta}</div>
+                        <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#8CC998' }}>~{d.eta}</div>
                         {isSelected && <span style={{ fontSize: '0.75rem', color: 'var(--signal-blue)' }}>✓</span>}
                       </div>
                     </div>
@@ -158,7 +158,7 @@ export default function PassengerMobileApp({ state, telemetry, passenger, pathPr
           <div style={{ display: 'flex', flexDirection: 'column', height: '540px' }}>
 
             {/* Status Header */}
-            <div style={{ background: 'linear-gradient(135deg, #15803d, #0e2038)', padding: 'var(--space-3) var(--space-4)', borderBottom: '2px solid #4ade80' }}>
+            <div style={{ background: 'linear-gradient(135deg, #EC3B77, #7C4DFF)', padding: 'var(--space-3) var(--space-4)', borderBottom: '2px solid rgba(255,255,255,0.2)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span className="pulse-dot pulse-green" /> Live Escort Tracking
@@ -179,13 +179,13 @@ export default function PassengerMobileApp({ state, telemetry, passenger, pathPr
                   <rect width="280" height="140" rx="4" fill="var(--surface-container-lowest)" />
                   <line x1="30" y1="70" x2="250" y2="70" stroke="var(--outline)" strokeWidth="2" />
                   {/* Waypoints */}
-                  <circle cx="30" cy="70" r="6" fill="#4ade80" stroke="#22c55e" strokeWidth="1.5" />
-                  <circle cx="100" cy="70" r="5" fill={pathProgress > 30 ? '#4ade80' : 'var(--surface-container-high)'} stroke="var(--outline)" strokeWidth="1" />
-                  <circle cx="170" cy="70" r="5" fill={pathProgress > 60 ? '#4ade80' : 'var(--surface-container-high)'} stroke="var(--outline)" strokeWidth="1" />
-                  <circle cx="250" cy="70" r="8" fill={pathProgress >= 100 ? '#4ade80' : 'var(--surface-container-high)'} stroke={pathProgress >= 100 ? '#22c55e' : '#eab308'} strokeWidth="2" />
+                  <circle cx="30" cy="70" r="6" fill="#8CC998" stroke="#6BA878" strokeWidth="1.5" />
+                  <circle cx="100" cy="70" r="5" fill={pathProgress > 30 ? '#8CC998' : 'var(--surface-container-high)'} stroke="var(--outline)" strokeWidth="1" />
+                  <circle cx="170" cy="70" r="5" fill={pathProgress > 60 ? '#8CC998' : 'var(--surface-container-high)'} stroke="var(--outline)" strokeWidth="1" />
+                  <circle cx="250" cy="70" r="8" fill={pathProgress >= 100 ? '#8CC998' : 'var(--surface-container-high)'} stroke={pathProgress >= 100 ? '#6BA878' : '#D49E48'} strokeWidth="2" />
                   {/* Robot position */}
-                  <circle cx={30 + (220 * pathProgress / 100)} cy="70" r="10" fill="rgba(56,189,248,0.3)" stroke="#38bdf8" strokeWidth="2" />
-                  <circle cx={30 + (220 * pathProgress / 100)} cy="70" r="4" fill="#38bdf8" />
+                  <circle cx={30 + (220 * pathProgress / 100)} cy="70" r="10" fill="rgba(212,148,74,0.28)" stroke="#D4944A" strokeWidth="2" />
+                  <circle cx={30 + (220 * pathProgress / 100)} cy="70" r="4" fill="#D4944A" />
                   {/* Labels */}
                   <text x="30" y="95" textAnchor="middle" fill="var(--text-caption)" fontSize="8">Start</text>
                   <text x="250" y="95" textAnchor="middle" fill="var(--ir-gold)" fontSize="8" fontWeight="700">Coach S3</text>
@@ -197,7 +197,7 @@ export default function PassengerMobileApp({ state, telemetry, passenger, pathPr
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-2)', textAlign: 'center' }}>
                 <div className="metric-card" style={{ padding: 'var(--space-2)' }}>
                   <div className="metric-label" style={{ fontSize: '0.6rem' }}>ETA</div>
-                  <div className="font-mono" style={{ fontSize: '1.1rem', fontWeight: 800, color: '#4ade80' }}>
+                  <div className="font-mono" style={{ fontSize: '1.1rem', fontWeight: 800, color: '#8CC998' }}>
                     {Math.max(0, Math.round((100 - pathProgress) * 0.12))} min
                   </div>
                 </div>
@@ -209,7 +209,7 @@ export default function PassengerMobileApp({ state, telemetry, passenger, pathPr
                 </div>
                 <div className="metric-card" style={{ padding: 'var(--space-2)' }}>
                   <div className="metric-label" style={{ fontSize: '0.6rem' }}>BATTERY</div>
-                  <div className="font-mono" style={{ fontSize: '1.1rem', fontWeight: 800, color: telemetry.batteryPercent > 30 ? '#4ade80' : '#f87171' }}>
+                  <div className="font-mono" style={{ fontSize: '1.1rem', fontWeight: 800, color: telemetry.batteryPercent > 30 ? '#8CC998' : '#E07E7E' }}>
                     {telemetry.batteryPercent}%
                   </div>
                 </div>
@@ -219,7 +219,7 @@ export default function PassengerMobileApp({ state, telemetry, passenger, pathPr
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: 'var(--space-1)' }}>
                   <span style={{ color: 'var(--text-label)' }}>Route Progress</span>
-                  <span className="font-mono" style={{ color: '#4ade80' }}>{pathProgress}%</span>
+                  <span className="font-mono" style={{ color: '#8CC998' }}>{pathProgress}%</span>
                 </div>
                 <div className="progress-track" style={{ height: '8px' }}>
                   <div className="progress-fill progress-fill-green" style={{ width: `${pathProgress}%` }} />
@@ -264,7 +264,7 @@ export default function PassengerMobileApp({ state, telemetry, passenger, pathPr
         {/* ===================== LUGGAGE ATTACH/RELEASE ===================== */}
         {screen === 'luggage' && (
           <div style={{ display: 'flex', flexDirection: 'column', height: '540px' }}>
-            <div style={{ background: 'linear-gradient(135deg, #0e2038, #1e293b)', padding: 'var(--space-3) var(--space-4)', borderBottom: '1px solid var(--outline)' }}>
+            <div style={{ background: 'linear-gradient(135deg, #2B3445, #1E2532)', padding: 'var(--space-3) var(--space-4)', borderBottom: '1px solid var(--outline)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                 <button onClick={() => setScreen('status')} style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', fontSize: '1.2rem' }}>←</button>
                 <span style={{ fontWeight: 800, color: '#fff' }}>Luggage Bay</span>
@@ -285,7 +285,7 @@ export default function PassengerMobileApp({ state, telemetry, passenger, pathPr
               </div>
 
               {!luggageLatched && (
-                <div style={{ padding: 'var(--space-3)', background: 'var(--signal-amber-bg)', border: '1px solid var(--signal-amber-border)', borderRadius: 'var(--radius-sm)', fontSize: '0.78rem', color: '#fbbf24', width: '100%' }}>
+                <div style={{ padding: 'var(--space-3)', background: 'var(--signal-amber-bg)', border: '1px solid var(--signal-amber-border)', borderRadius: 'var(--radius-sm)', fontSize: '0.78rem', color: '#E6B86A', width: '100%' }}>
                   ⚠️ Please step aside before closing the cargo bay latch.
                 </div>
               )}

@@ -27,7 +27,7 @@ export default function ControlPanel({ state, passenger, pathProgress, startJour
       <div className="ops-card">
         <div className="ops-card-header">
           <div className="ops-card-title">
-            <IconTrain size={16} color="#38bdf8" />
+            <IconTrain size={16} color="#EC3B77" />
             PASSENGER ASSIST DISPATCH
           </div>
           <span className="badge-pill badge-gold">STATION DESK</span>
@@ -37,7 +37,7 @@ export default function ControlPanel({ state, passenger, pathProgress, startJour
           
           {/* Train Select */}
           <div>
-            <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#94a3b8', display: 'block', marginBottom: '8px', letterSpacing: '0.04em' }}>
+            <label style={{ fontSize: '0.70rem', fontWeight: 700, color: '#64748B', display: 'block', marginBottom: '8px', letterSpacing: '0.04em' }}>
               SCHEDULED TRAIN DISPATCH TARGET
             </label>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -53,8 +53,8 @@ export default function ControlPanel({ state, passenger, pathProgress, startJour
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       padding: '10px 14px',
-                      background: isSelected ? 'rgba(56, 189, 248, 0.15)' : 'rgba(255, 255, 255, 0.03)',
-                      border: `1px solid ${isSelected ? '#38bdf8' : 'rgba(255, 255, 255, 0.08)'}`,
+                      background: isSelected ? '#FDF2F6' : '#F8FAFC',
+                      border: `1px solid ${isSelected ? '#EC3B77' : '#E5E9F2'}`,
                       borderRadius: '8px',
                       cursor: isMissionActive ? 'not-allowed' : 'pointer',
                       textAlign: 'left',
@@ -63,10 +63,10 @@ export default function ControlPanel({ state, passenger, pathProgress, startJour
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: '0.82rem', fontWeight: 800, color: isSelected ? '#38bdf8' : '#f8fafc' }}>
+                      <div style={{ fontSize: '0.82rem', fontWeight: 800, color: isSelected ? '#EC3B77' : '#1E2532' }}>
                         #{t.no} - {t.name}
                       </div>
-                      <div style={{ fontSize: '0.7rem', color: '#94a3b8', display: 'flex', gap: '8px', marginTop: '2px' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#64748B', display: 'flex', gap: '8px', marginTop: '2px' }}>
                         <span>PF {t.platform}</span>
                         <span>•</span>
                         <span>Dep: {t.dep} IST</span>
@@ -83,7 +83,7 @@ export default function ControlPanel({ state, passenger, pathProgress, startJour
 
           {/* Coach Select */}
           <div>
-            <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#94a3b8', display: 'block', marginBottom: '8px', letterSpacing: '0.04em' }}>
+            <label style={{ fontSize: '0.70rem', fontWeight: 700, color: '#64748B', display: 'block', marginBottom: '8px', letterSpacing: '0.04em' }}>
               TARGET COACH BERTH
             </label>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -96,15 +96,15 @@ export default function ControlPanel({ state, passenger, pathProgress, startJour
                     onClick={() => setSelectedCoach(c)}
                     style={{
                       padding: '6px 14px',
-                      background: isCActive ? 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)' : 'rgba(255, 255, 255, 0.05)',
-                      color: isCActive ? '#ffffff' : '#cbd5e1',
-                      border: `1px solid ${isCActive ? '#38bdf8' : 'rgba(255, 255, 255, 0.1)'}`,
+                      background: isCActive ? 'linear-gradient(135deg, #EC3B77 0%, #7C4DFF 100%)' : '#F8FAFC',
+                      color: isCActive ? '#FFFFFF' : '#334155',
+                      border: `1px solid ${isCActive ? 'transparent' : '#E2E8F0'}`,
                       borderRadius: '6px',
                       fontWeight: 800,
                       fontSize: '0.78rem',
                       fontFamily: "'JetBrains Mono', monospace",
                       cursor: isMissionActive ? 'not-allowed' : 'pointer',
-                      boxShadow: isCActive ? '0 0 12px rgba(56, 189, 248, 0.35)' : 'none',
+                      boxShadow: isCActive ? '0 3px 10px rgba(236, 59, 119, 0.25)' : 'none',
                       transition: 'all 0.2s ease',
                     }}
                   >
@@ -119,16 +119,16 @@ export default function ControlPanel({ state, passenger, pathProgress, startJour
           {passenger && (
             <div style={{
               padding: '12px 14px',
-              background: 'rgba(56, 189, 248, 0.08)',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
+              background: '#FDF2F6',
+              border: '1px solid #F9A8D4',
               borderRadius: '8px',
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: 700 }}>
-                <span style={{ color: '#f8fafc' }}>MISSION: #{passenger.trainNo} ({passenger.coachId})</span>
-                <span style={{ color: '#4ade80', fontFamily: "'JetBrains Mono', monospace" }}>{pathProgress}%</span>
+                <span style={{ color: '#1E2532' }}>MISSION: #{passenger.trainNo} ({passenger.coachId})</span>
+                <span style={{ color: '#16A34A', fontFamily: "'JetBrains Mono', monospace" }}>{pathProgress}%</span>
               </div>
-              <div style={{ height: '8px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: '4px', marginTop: '8px', overflow: 'hidden' }}>
-                <div style={{ width: `${pathProgress}%`, height: '100%', background: 'linear-gradient(90deg, #38bdf8 0%, #22c55e 100%)', transition: 'width 0.4s ease' }} />
+              <div style={{ height: '8px', background: '#E2E8F0', borderRadius: '4px', marginTop: '8px', overflow: 'hidden' }}>
+                <div style={{ width: `${pathProgress}%`, height: '100%', background: 'linear-gradient(90deg, #EC3B77 0%, #7C4DFF 100%)', transition: 'width 0.4s ease' }} />
               </div>
             </div>
           )}
@@ -182,14 +182,14 @@ export default function ControlPanel({ state, passenger, pathProgress, startJour
       <div className="ops-card">
         <div className="ops-card-header">
           <div className="ops-card-title">
-            <IconBot size={15} color="#38bdf8" />
+            <IconBot size={15} color="#EC3B77" />
             MANUAL OVERRIDE TELEOP
           </div>
           <span className="badge-pill badge-gray">JOYSTICK</span>
         </div>
         
         <div className="ops-card-body" style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginBottom: '10px' }}>
+          <div style={{ fontSize: '0.72rem', color: '#64748B', marginBottom: '10px' }}>
             Closed-loop micro-adjustments for station porters
           </div>
 
@@ -206,7 +206,7 @@ export default function ControlPanel({ state, passenger, pathProgress, startJour
           </div>
 
           {teleopAction && (
-            <div style={{ marginTop: '10px', fontSize: '0.72rem', color: '#38bdf8', fontFamily: "'JetBrains Mono', monospace" }}>
+            <div style={{ marginTop: '10px', fontSize: '0.72rem', color: '#EC3B77', fontFamily: "'JetBrains Mono', monospace", fontWeight: 700 }}>
               {teleopAction} (PID override)
             </div>
           )}

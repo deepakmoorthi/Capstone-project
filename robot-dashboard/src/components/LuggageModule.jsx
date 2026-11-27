@@ -54,7 +54,6 @@ export default function LuggageModule({ telemetry, state }) {
               <div className="font-mono" style={{
                 fontSize: '3.5rem', fontWeight: 900, lineHeight: 1,
                 color: isOverload ? 'var(--signal-red)' : 'var(--signal-blue)',
-                textShadow: isOverload ? '0 0 20px rgba(239,68,68,0.5)' : '0 0 20px rgba(56,189,248,0.3)',
                 marginTop: 'var(--space-2)',
               }}>
                 {weight} <span style={{ fontSize: '1.2rem', color: 'var(--text-label)' }}>kg</span>
@@ -116,7 +115,7 @@ export default function LuggageModule({ telemetry, state }) {
                   stroke={latchState === 'OPEN' ? 'var(--signal-amber)' : 'var(--signal-green)'}
                   strokeWidth="1.5"
                 />
-                <text x="100" y="120" textAnchor="middle" fill={latchState === 'OPEN' ? '#fbbf24' : '#4ade80'} fontSize="8" fontWeight="800">
+                <text x="100" y="120" textAnchor="middle" fill={latchState === 'OPEN' ? '#D97706' : '#16A34A'} fontSize="8" fontWeight="800">
                   {latchState}
                 </text>
                 {/* Lock icon */}
@@ -131,7 +130,7 @@ export default function LuggageModule({ telemetry, state }) {
               <div style={{
                 padding: 'var(--space-3)', background: 'var(--signal-amber-bg)',
                 border: '1px solid var(--signal-amber-border)', borderRadius: 'var(--radius-sm)',
-                color: '#fbbf24', fontSize: '0.8rem', fontWeight: 600,
+                color: '#B45309', fontSize: '0.8rem', fontWeight: 600,
               }}>
                 ⚠️ Opening the cargo latch will release luggage retention. Please ensure the passenger has stepped aside before proceeding.
               </div>

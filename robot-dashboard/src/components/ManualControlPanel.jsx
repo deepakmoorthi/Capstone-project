@@ -73,39 +73,39 @@ export default function ManualControlPanel({ state, telemetry, triggerEStop, res
 
             {/* Camera view (simplified) */}
             <div style={{
-              width: '100%', height: '280px', background: '#060b14',
+              width: '100%', height: '280px', background: '#0F172A',
               borderRadius: 'var(--radius-sm)', marginBottom: 'var(--space-4)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              border: '1px solid var(--outline)', position: 'relative', overflow: 'hidden',
+              border: '1px solid #E2E8F0', position: 'relative', overflow: 'hidden',
             }}>
               <svg width="100%" height="100%" viewBox="0 0 600 280" preserveAspectRatio="xMidYMid slice">
                 <defs>
                   <linearGradient id="mcFloor" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#111c30" />
-                    <stop offset="100%" stopColor="#070c18" />
+                    <stop offset="0%" stopColor="#1E293B" />
+                    <stop offset="100%" stopColor="#0F172A" />
                   </linearGradient>
                 </defs>
-                <rect width="600" height="140" fill="#080e1a" />
+                <rect width="600" height="140" fill="#1E293B" />
                 <rect y="140" width="600" height="140" fill="url(#mcFloor)" />
                 <line x1="180" y1="0" x2="270" y2="140" stroke="#334155" strokeWidth="1" />
                 <line x1="420" y1="0" x2="330" y2="140" stroke="#334155" strokeWidth="1" />
                 {/* HUD Crosshair */}
                 <g transform="translate(300, 150)">
-                  <circle r="16" fill="none" stroke="#38bdf8" strokeWidth="1" strokeDasharray="4,2" />
-                  <line x1="-24" y1="0" x2="-6" y2="0" stroke="#38bdf8" strokeWidth="1.5" />
-                  <line x1="6" y1="0" x2="24" y2="0" stroke="#38bdf8" strokeWidth="1.5" />
-                  <line x1="0" y1="-24" x2="0" y2="-6" stroke="#38bdf8" strokeWidth="1.5" />
-                  <line x1="0" y1="6" x2="0" y2="24" stroke="#38bdf8" strokeWidth="1.5" />
+                  <circle r="16" fill="none" stroke="#EC3B77" strokeWidth="1" strokeDasharray="4,2" />
+                  <line x1="-24" y1="0" x2="-6" y2="0" stroke="#EC3B77" strokeWidth="1.5" />
+                  <line x1="6" y1="0" x2="24" y2="0" stroke="#EC3B77" strokeWidth="1.5" />
+                  <line x1="0" y1="-24" x2="0" y2="-6" stroke="#EC3B77" strokeWidth="1.5" />
+                  <line x1="0" y1="6" x2="0" y2="24" stroke="#EC3B77" strokeWidth="1.5" />
                 </g>
               </svg>
 
               {/* Overlay */}
-              <div style={{ position: 'absolute', top: 8, left: 10, display: 'flex', gap: 10, fontSize: '0.72rem', fontFamily: "'JetBrains Mono', monospace", color: '#fff' }}>
-                <span style={{ color: '#ef4444', fontWeight: 800 }}>● LIVE</span>
+              <div style={{ position: 'absolute', top: 8, left: 10, display: 'flex', gap: 10, fontSize: '0.72rem', fontFamily: "'JetBrains Mono', monospace", color: '#FFFFFF' }}>
+                <span style={{ color: '#EF4444', fontWeight: 800 }}>● LIVE</span>
                 <span>FRONT CAM</span>
               </div>
               {lastAction && (
-                <div style={{ position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)', background: 'rgba(0,0,0,0.85)', padding: '6px 14px', borderRadius: 'var(--radius-sm)', fontSize: '0.75rem', fontFamily: "'JetBrains Mono', monospace", color: 'var(--signal-blue)', border: '1px solid var(--outline)' }}>
+                <div style={{ position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)', background: 'rgba(15,23,42,0.9)', padding: '6px 14px', borderRadius: 'var(--radius-sm)', fontSize: '0.75rem', fontFamily: "'JetBrains Mono', monospace", color: '#EC3B77', border: '1px solid rgba(255,255,255,0.15)' }}>
                   {lastAction}
                 </div>
               )}
@@ -157,7 +157,7 @@ export default function ManualControlPanel({ state, telemetry, triggerEStop, res
                 { label: 'LEFT LATERAL', value: `${Math.round(telemetry.leftDist ?? 120)} cm`, color: 'var(--text-body)' },
                 { label: 'RIGHT LATERAL', value: `${Math.round(telemetry.rightDist ?? 145)} cm`, color: 'var(--text-body)' },
                 { label: 'YAW HEADING', value: `${(telemetry.yawAngle ?? 0).toFixed(1)}°`, color: 'var(--signal-blue)' },
-                { label: 'BATTERY', value: `${telemetry.batteryPercent ?? 85}%`, color: (telemetry.batteryPercent ?? 85) > 30 ? '#4ade80' : '#f87171' },
+                { label: 'BATTERY', value: `${telemetry.batteryPercent ?? 85}%`, color: (telemetry.batteryPercent ?? 85) > 30 ? '#8CC998' : '#E07E7E' },
               ].map(r => (
                 <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
                   <span style={{ color: 'var(--text-label)' }}>{r.label}</span>

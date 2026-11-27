@@ -1,4 +1,5 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
+import { api } from '../services/api';
 
 const SAMPLE_MISSIONS = [
   { id: 'M-001', origin: 'South Gate Dock', destination: 'Platform 5 · Coach S3', train: '#12626 Kerala Express', passenger: 'Mrs. Kavita Sundaram', status: 'COMPLETED', scheduled: '15:42', duration: '4:18', priority: 'HIGH' },
@@ -12,6 +13,16 @@ export default function MissionManager({ state, passenger, pathProgress, startJo
   const [newDest, setNewDest] = useState('Platform 5');
   const [newCoach, setNewCoach] = useState('S3');
   const [newTrain, setNewTrain] = useState('12626');
+
+  useEffect(() => {
+    api.getMissions()
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          setMissions(data.map(m => ({ ...m, id: m.missionId || m.id })));
+        }
+      })
+      .catch(() => {});
+  }, [state]);
 
   const statusBadge = {
     COMPLETED: 'badge-green',
@@ -123,7 +134,7 @@ export default function MissionManager({ state, passenger, pathProgress, startJo
           <div className="ops-card-body">
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'var(--space-2)', fontSize: '0.82rem' }}>
               <span style={{ color: 'var(--text-body)' }}>Train #{passenger.trainNo} → Coach {passenger.coachId}</span>
-              <strong className="font-mono" style={{ color: '#4ade80' }}>{pathProgress}%</strong>
+              <strong className="font-mono" style={{ color: '#16A34A' }}>{pathProgress}%</strong>
             </div>
             <div className="progress-track">
               <div className="progress-fill progress-fill-green" style={{ width: `${pathProgress}%` }} />

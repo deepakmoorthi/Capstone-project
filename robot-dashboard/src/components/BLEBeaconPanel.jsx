@@ -35,10 +35,10 @@ export default function BLEBeaconPanel({ bleBeacons }) {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                  <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#f8fafc' }}>
+                  <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#1E2532' }}>
                     {beacon.label}
                   </div>
-                  <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontFamily: "'JetBrains Mono', monospace", marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.7rem', color: '#64748B', fontFamily: "'JetBrains Mono', monospace", marginTop: '2px' }}>
                     UUID: {beacon.uuid} · Zone: {beacon.zone}
                   </div>
                 </div>
@@ -49,37 +49,37 @@ export default function BLEBeaconPanel({ bleBeacons }) {
 
               {/* RSSI Signal Bar */}
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: '#94a3b8', marginBottom: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: '#64748B', marginBottom: '4px' }}>
                   <span>RF Link Margin</span>
                   <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>{beacon.filteredRssi} dBm</span>
                 </div>
-                <div style={{ height: '6px', background: 'rgba(255, 255, 255, 0.08)', borderRadius: '3px', overflow: 'hidden' }}>
+                <div style={{ height: '6px', background: '#EEF2F7', borderRadius: '3px', overflow: 'hidden' }}>
                   <div style={{
                     width: `${pct}%`,
                     height: '100%',
-                    background: isStrong ? '#22c55e' : isModerate ? '#eab308' : '#ef4444',
+                    background: isStrong ? '#22C55E' : isModerate ? '#F59E0B' : '#EF4444',
                     transition: 'width 0.3s ease',
                   }} />
                 </div>
               </div>
 
               {/* Telemetry numbers */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', background: 'rgba(0, 0, 0, 0.3)', border: '1px solid var(--border-subtle)', borderRadius: '6px', padding: '10px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', background: '#F8FAFC', border: '1px solid var(--border-subtle)', borderRadius: '6px', padding: '10px' }}>
                 <div>
-                  <div style={{ fontSize: '0.64rem', color: '#94a3b8', fontWeight: 600 }}>RAW RSSI</div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#f8fafc', fontFamily: "'JetBrains Mono', monospace" }}>
+                  <div style={{ fontSize: '0.64rem', color: '#64748B', fontWeight: 600 }}>RAW RSSI</div>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#1E2532', fontFamily: "'JetBrains Mono', monospace" }}>
                     {beacon.rssi} dBm
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.64rem', color: '#94a3b8', fontWeight: 600 }}>KALMAN FILTERED</div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#38bdf8', fontFamily: "'JetBrains Mono', monospace" }}>
+                  <div style={{ fontSize: '0.64rem', color: '#64748B', fontWeight: 600 }}>KALMAN FILTERED</div>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#EC3B77', fontFamily: "'JetBrains Mono', monospace" }}>
                     {beacon.filteredRssi} dBm
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.64rem', color: '#94a3b8', fontWeight: 600 }}>ESTIMATED DISTANCE</div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#4ade80', fontFamily: "'JetBrains Mono', monospace" }}>
+                  <div style={{ fontSize: '0.64rem', color: '#64748B', fontWeight: 600 }}>ESTIMATED DISTANCE</div>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#16A34A', fontFamily: "'JetBrains Mono', monospace" }}>
                     ~{beacon.distance} m
                   </div>
                 </div>

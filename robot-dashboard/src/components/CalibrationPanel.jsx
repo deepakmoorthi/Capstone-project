@@ -54,12 +54,12 @@ export default function CalibrationPanel({ bleBeacons }) {
                   <div key={b.id} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
                       <span style={{ fontWeight: 700, color: 'var(--text-title)' }}>{b.label}</span>
-                      <span className="font-mono" style={{ color: aboveThreshold ? '#4ade80' : '#f87171' }}>
+                      <span className="font-mono" style={{ color: aboveThreshold ? '#16A34A' : '#DC2626' }}>
                         {b.filteredRssi} dBm {aboveThreshold ? '✓' : '✗'}
                       </span>
                     </div>
                     <div className="gauge-bar">
-                      <div style={{ width: `${pct}%`, background: aboveThreshold ? '#22c55e' : '#ef4444' }} />
+                      <div style={{ width: `${pct}%`, background: aboveThreshold ? '#22C55E' : '#EF4444' }} />
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: 'var(--text-caption)' }}>
                       <span>Raw: {b.rssi} dBm</span>

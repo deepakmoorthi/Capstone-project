@@ -5,7 +5,7 @@ const FIRMWARE_HISTORY = [
   { version: 'v2.4.0', date: '2026-10-08', target: 'STM32 Nucleo-F401RE', size: '126 KB', status: 'PREVIOUS', notes: 'Added ultrasonic E-Stop ISR priority elevation' },
   { version: 'v2.3.2', date: '2026-09-28', target: 'STM32 Nucleo-F401RE', size: '124 KB', status: 'ARCHIVED', notes: 'FreeRTOS 10.5 kernel update, vTaskDelay fix' },
   { version: 'v1.2.0', date: '2026-10-10', target: 'ESP32 BLE Beacon (×3)', size: '64 KB', status: 'ACTIVE', notes: 'iBeacon advertisement interval reduced to 100ms' },
-  { version: 'v3.1.0', date: '2026-10-11', target: 'Raspberry Pi 4 (Nav Stack)', size: '2.4 MB', status: 'ACTIVE', notes: 'A* path planner + Kalman BLE fusion improvements' },
+  { version: 'v3.1.0', date: '2026-10-11', target: 'LilyGO T-Display-S3 (ESP32-S3)', size: '1.1 MB', status: 'ACTIVE', notes: 'A* path planner + Kalman BLE fusion improvements' },
 ];
 
 export default function FirmwareUpdate() {
@@ -45,7 +45,7 @@ export default function FirmwareUpdate() {
         </div>
         <div className="ops-card-body">
           <div className="type-body">
-            Upload new firmware binaries to the STM32 microcontroller, ESP32 BLE beacons, or Raspberry Pi navigation stack. All updates are verified with CRC32 checksum before flashing.
+            Upload new firmware binaries to the STM32 microcontroller, ESP32 BLE beacons, or LilyGO T-Display-S3 navigation brain. All updates are verified with CRC32 checksum before flashing.
           </div>
         </div>
       </div>
@@ -65,7 +65,7 @@ export default function FirmwareUpdate() {
                 {[
                   { id: 'stm32', label: 'STM32 Nucleo-F401RE (Motor/Sensor MCU)' },
                   { id: 'esp32', label: 'ESP32 BLE Beacons (×3)' },
-                  { id: 'rpi', label: 'Raspberry Pi 4 (Nav Stack)' },
+                  { id: 'esp32s3', label: 'LilyGO T-Display-S3 (Nav Brain)' },
                 ].map(d => (
                   <button
                     key={d.id}
@@ -127,7 +127,7 @@ export default function FirmwareUpdate() {
               {uploading ? '⏳ Flashing in progress...' : '⬆️ Upload & Flash Firmware'}
             </button>
 
-            <div style={{ padding: 'var(--space-3)', background: 'var(--signal-amber-bg)', border: '1px solid var(--signal-amber-border)', borderRadius: 'var(--radius-sm)', fontSize: '0.78rem', color: '#fbbf24' }}>
+            <div style={{ padding: 'var(--space-3)', background: 'var(--signal-amber-bg)', border: '1px solid var(--signal-amber-border)', borderRadius: 'var(--radius-sm)', fontSize: '0.78rem', color: '#B45309' }}>
               ⚠️ <strong>Warning:</strong> Do not power off the robot during firmware flash. Ensure battery is above 40% before proceeding. Invalid firmware will be rejected by the bootloader CRC check.
             </div>
           </div>
